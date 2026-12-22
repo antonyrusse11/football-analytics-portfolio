@@ -1,53 +1,50 @@
-# football-analytics-portfolio
+# Football Analytics Portfolio
 
-Bundesliga & football analytics projects using Python, StatsBomb open data, `mplsoccer`, and `scikit-learn`.
+Applied football data analytics projects built in Python using **StatsBomb Open Data**—moving from match-level tactical visuals and squad profiling to calibrated Expected Goals (xG) modeling and a live, interactive web application.
 
----
-
-## Project 1: Match Shot Map & xG — Bayer Leverkusen 3–0 1. FC Köln
-**Bundesliga · 8 Oct 2023 (Data: StatsBomb Open Data)** · Notebook: [`leverkusen_vs_koln_shotmap.ipynb`](leverkusen_vs_koln_shotmap.ipynb)
-
-![Bayer Leverkusen 3-0 1. FC Köln Shot Map & xG](leverkusen_vs_koln_shotmap.png)
-
-### Key Takeaways
-* **Leverkusen (3 goals | 2.94 xG):** Dominated central box volume, generating the bulk of their chances around the penalty spot and six-yard box.
-* **1. FC Köln (0 goals | 1.19 xG):** Created a handful of high-value looks right on the edge of the six-yard box, but lacked finishing volume and composure.
+🚀 **Live App:** [Interactive xG Explorer (Streamlit)](https://koln-xg-explorer.streamlit.app/)
 
 ---
 
-## Project 2: Squad Passing Profile — Bayer Leverkusen (2023/24 Bundesliga)
-**Data: StatsBomb Open Data (34 Bundesliga matches, min. 500 mins estimated)** · Notebook: [`leverkusen_squad_passing_profile.ipynb`](leverkusen_squad_passing_profile.ipynb)
+## Projects
 
-![Bayer Leverkusen 2023/24 Squad Passing Profile](leverkusen_squad_passing_profile.png)
+### 1. Match Shot Map — Bayer Leverkusen vs. 1. FC Köln (Bundesliga 2023/24)
+* **Files:** `leverkusen_vs_koln_shotmap.ipynb` · `leverkusen_vs_koln_shotmap.png`
+* **Focus:** Shot locations, outcomes, and xG sizing comparing both sides on a dark-mode `mplsoccer` pitch.
 
-### Key Takeaways
-* **Florian Wirtz** dominates both axes, leading the squad in progressive passes completed per 90 while ranking second in key passes.
-* **Jonas Hofmann** tops the squad in shot assists per 90, while **Granit Xhaka**, **Exequiel Palacios**, and **Edmond Tapsoba** drive deep progression.
-* **Note on methodology:** Minutes played are estimated from each player's first-to-last event span per match (`max_minute - min_minute`) rather than official substitution timestamps.
+![Leverkusen vs Köln Shot Map](leverkusen_vs_koln_shotmap.png)
 
----
+### 2. Squad Passing Profile — Bayer Leverkusen (Bundesliga 2023/24)
+* **Files:** `leverkusen_squad_passing_profile.ipynb` · `leverkusen_squad_passing_profile.png`
+* **Focus:** Season-level passing volume, progression, and squad comparison metrics.
+* **Limitation:** Minutes played are estimated from event data rather than official match-sheet substitution timestamps.
 
-## Project 3: Expected Goals (xG) Model & Calibration
-**Data: StatsBomb Open Data (Bundesliga 23/24, World Cup 2022, La Liga 20/21)** · Notebook: [`xg_model_statsbomb.ipynb`](xg_model_statsbomb.ipynb)
+![Leverkusen Squad Passing Profile](leverkusen_squad_passing_profile.png)
 
-![xG Model Calibration Curve](xg_calibration_curve.png)
+### 3. Expected Goals (xG) Modeling & Calibration
+* **Files:** `xg_model_statsbomb.ipynb` · `xg_calibration_curve.png` · `xg_logreg_model.pkl`
+* **Data:** Non-penalty shots across Bundesliga 2023/24, World Cup 2022, and La Liga 2020/21 (`statsbombpy`).
+* **Features:** Shot distance, goal-mouth angle (`atan2`), header flag, first-time flag, and defensive pressure flag.
+* **Result:** Evaluated on a stratified 25% holdout set against StatsBomb's xG benchmark using **ROC-AUC**, **LogLoss**, and **Brier Score**. An interpretable **Logistic Regression** baseline outperformed `HistGradientBoostingClassifier` across all three metrics and was serialized via `joblib` for deployment.
+* **Limitation:** Event-level features only—freeze-frame defender and goalkeeper coordinates are excluded, so heavily blocked shots or open-goal tap-ins aren't adjusted for keeper positioning.
 
-### Approach
-Trained two models from scratch using geometric and contextual shot features (`distance`, `angle`, `is_header`, `is_first_time`, `under_pressure`), excluding penalties, and benchmarked them against StatsBomb's proprietary `shot_statsbomb_xg`.
+![xG Calibration Curve](xg_calibration_curve.png)
 
-### Test Set Results
-| Model | AUC | LogLoss | Brier Score |
-| :--- | :---: | :---: | :---: |
-| **Logistic Regression** | 0.8154 | 0.2882 | 0.0848 |
-| **HistGradientBoosting** | 0.7496 | 0.3083 | 0.0877 |
-| **StatsBomb xG (benchmark)** | 0.8583 | 0.2491 | 0.0726 |
-
-### Key Takeaways
-* The simpler, interpretable **Logistic Regression** model outperformed **HistGradientBoosting** across all three metrics on this sample.
-* Both custom models produce well-calibrated probabilities across the low-to-mid xG range (0.00–0.20).
-* **Honest limitation:** Without freeze-frame defender/goalkeeper coordinates, the models cannot capture shot-blocking or keeper positioning the way commercial xG models do.
+### 4. Interactive xG Explorer (Live Web App)
+* **Live URL:** [https://koln-xg-explorer.streamlit.app/](https://koln-xg-explorer.streamlit.app/)
+* **Files:** `app.py` · `requirements.txt` · `xg_logreg_model.pkl`
+* **What it does:** Wraps the trained Logistic Regression xG model in a Streamlit interface. Users can drag shot coordinates (`x`, `y`) across a StatsBomb 120×80 half-pitch, toggle shot context (header, first-time, under pressure), and inspect the live predicted xG, shot distance, goal angle, and sightline cone to both posts.
 
 ---
 
 ## Tech Stack
-`Python` · `statsbombpy` · `mplsoccer` · `pandas` · `scikit-learn` · `matplotlib`
+* **Languages & Data:** Python, `pandas`, `numpy`, `statsbombpy`
+* **Modeling:** `scikit-learn`, `joblib`
+* **Visualization & Web:** `matplotlib`, `mplsoccer`, Streamlit (Community Cloud)
+
+## Running the App Locally
+```bash
+git clone [https://github.com/antonyrusse11/football-analytics-portfolio.git](https://github.com/antonyrusse11/football-analytics-portfolio.git)
+cd football-analytics-portfolio
+pip install -r requirements.txt
+streamlit run app.py
