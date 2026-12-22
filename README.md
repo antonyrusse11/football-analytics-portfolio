@@ -5,7 +5,7 @@ Bundesliga & football analytics projects using Python, StatsBomb open data, `mpl
 ---
 
 ## Project 1: Match Shot Map & xG — Bayer Leverkusen 3–0 1. FC Köln
-**Bundesliga · 8 Oct 2023 (Data: StatsBomb Open Data)**
+**Bundesliga · 8 Oct 2023 (Data: StatsBomb Open Data)** · Notebook: [`leverkusen_vs_koln_shotmap.ipynb`](leverkusen_vs_koln_shotmap.ipynb)
 
 ![Bayer Leverkusen 3-0 1. FC Köln Shot Map & xG](leverkusen_vs_koln_shotmap.png)
 
@@ -16,7 +16,7 @@ Bundesliga & football analytics projects using Python, StatsBomb open data, `mpl
 ---
 
 ## Project 2: Squad Passing Profile — Bayer Leverkusen (2023/24 Bundesliga)
-**Data: StatsBomb Open Data (34 Bundesliga matches, min. 500 mins estimated)**
+**Data: StatsBomb Open Data (34 Bundesliga matches, min. 500 mins estimated)** · Notebook: [`leverkusen_squad_passing_profile.ipynb`](leverkusen_squad_passing_profile.ipynb)
 
 ![Bayer Leverkusen 2023/24 Squad Passing Profile](leverkusen_squad_passing_profile.png)
 
@@ -28,7 +28,7 @@ Bundesliga & football analytics projects using Python, StatsBomb open data, `mpl
 ---
 
 ## Project 3: Expected Goals (xG) Model & Calibration
-**Data: StatsBomb Open Data (Bundesliga 23/24, World Cup 2022, La Liga 20/21)**
+**Data: StatsBomb Open Data (Bundesliga 23/24, World Cup 2022, La Liga 20/21)** · Notebook: [`xg_model_statsbomb.ipynb`](xg_model_statsbomb.ipynb)
 
 ![xG Model Calibration Curve](xg_calibration_curve.png)
 
